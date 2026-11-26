@@ -1,0 +1,51 @@
+{
+  "estudiante": {
+    "nombre": "Diego Adolfo Romani Cotohuanca",
+    "codigo": "214188",
+    "modalidad": "Individual"
+  },
+  "empresa": {
+    "razon_social": "URBANO EXPRESS PERU S.A.",
+    "ruc": "20506440735",
+    "tipo_contribuyente": "SOCIEDAD ANONIMA",
+    "nombre_comercial": "URBANO EXPRESS",
+    "fecha_inicio_actividades": "2003-05-05",
+    "domicilio_fiscal": "AV. ARGENTINA NRO. 3127, LIMA - LIMA - LIMA",
+    "ciiu_principal": "5310 - ACTIVIDADES POSTALES",
+    "ciiu_secundaria": "4923 - TRANSPORTE DE CARGA POR CARRETERA",
+    "trabajadores_sunat_2018_07": 1295,
+    "prestadores_servicio_2018_07": 25,
+    "clasificacion": "Gran Empresa",
+    "sucursal_puno": "JR. CAJAMARCA NRO. 262, PUNO - PUNO - PUNO"
+  },
+  "sistemas_reales_identificados": [
+    "Urbano 2.01 (Rastreo en línea)",
+    "Urbano Iridio (Uso interno)",
+    "Urbano 360 (Portal clientes)",
+    "Sistema Check Points (Indicadores)",
+    "Dannaconnect (Correos masivos y cargos electrónicos)",
+    "Sistema de Control de Impresiones (PHP 5.6 / CodeIgniter 3 / MySQL 5.6)",
+    "Facturación Electrónica / PLE SUNAT",
+    "Excel / Archivos de texto plano"
+  ],
+  "procesos_identificados": [
+    "Admisión y Recepción",
+    "Procesamiento de Datos e Impresión",
+    "Mecanizado y Ensobrado",
+    "Despacho y Ruta",
+    "Distribución y Entrega",
+    "Atención al Cliente / Call Center",
+    "Comercial",
+    "Contabilidad y Finanzas",
+    "Recursos Humanos"
+  ],
+  "problematicas_reales": [
+    "Pérdidas y errores en impresiones entre Procesamiento de Datos y Mecanizado",
+    "Falta de control de costos y consumibles de impresión",
+    "Dependencia de textos planos y Excel en intercambio operativo",
+    "Infraestructura de servidor local reutilizado de backup con versiones legadas (PHP 5.6 / MySQL 5.6)",
+    "Incremento de rotación (10% a 30%), tardanzas (3% a 20%) y reclamos (5% a 20%) en sucursal Trujillo (2018-2019)",
+    "Deficiencias en comunicación asertiva y bienestar laboral (Trujillo, 2022)"
+  ],
+  "nota_simulacion": "Los datos operativos de campo 2026 (ventas en UIT, inventario detallado de hardware/red actual, respuestas al cuestionario de 24 ítems, pesos e importancia de dimensiones) serán simulados de forma coherente con la evidencia documental para fines académicos."
+}
