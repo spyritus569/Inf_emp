@@ -1,0 +1,122 @@
+---
+title: "Primer Entregable de Avance: Selección, Datos Generales y Estructura de Urbano Express Perú S.A."
+subtitle: "Diagnóstico Empresarial y de los Sistemas de Información (2026)"
+author:
+  - "Diego Adolfo Romani Cotohuanca (Código: 214188)"
+  - "Bill Jonatan López Mamani"
+date: "2026-11-27"
+lang: es
+format:
+  html:
+    toc: true
+    toc-title: "Contenido"
+    theme: cosmo
+    embed-resources: true
+  pdf:
+    toc: true
+    number-sections: true
+    geometry: margin=2.2cm
+---
+
+## Datos Académicos y Repositorio del Proyecto
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Universidad / Facultad** | Universidad Nacional del Altiplano – Puno (UNA Puno) · Facultad de Ingeniería Económica (FIE) |
+| **Componente** | Informática Empresarial |
+| **Docente** | Dr. Adalberto Calsín Sánchez (`acalsins@unap.edu.pe`) |
+| **Estudiantes (Grupo de 2)** | Diego Adolfo Romani Cotohuanca (`214188`) · Bill Jonatan López Mamani |
+| **Fecha** | Noviembre de 2026 |
+| **Repositorio GitHub** | <https://github.com/spyritus569/Inf_emp> |
+| **Archivo de datos JSON** | `datos_urbano_express.json` |
+
+> **Nota metodológica:** Este primer avance consolida la **Fase 1** del diagnóstico: datos reales verificados en fuentes públicas (SUNAT, Sandoval 2018, León y Vargas 2020, González y Burgos 2022, Manay 2017) y parámetros base de simulación controlada a 2026 para fines académicos.
+
+---
+
+## 1. Identificación de la Empresa y Clasificación
+
+| Campo | Información Oficial (SUNAT / Sandoval, 2018) |
+| :--- | :--- |
+| **Razón Social** | URBANO EXPRESS PERÚ S.A. |
+| **RUC** | `20506440735` |
+| **Tipo de Contribuyente** | Sociedad Anónima (S.A.) |
+| **Nombre Comercial** | URBANO EXPRESS |
+| **Inicio de Actividades** | `05/05/2003` (Estado: ACTIVO / Condición: HABIDO) |
+| **Domicilio Fiscal** | Av. Argentina Nro. 3127, Lima – Lima – Lima |
+| **Sucursal Local de Referencia** | Jr. Cajamarca Nro. 262, Puno – Puno – Puno (Código anexo 0031) |
+| **Actividad Económica Principal** | CIIU `5310` — Actividades Postales |
+| **Actividad Económica Secundaria** | CIIU `4923` — Transporte de Carga por Carretera |
+| **Portal Web** | `www.urbanoexpress.com` |
+| **Trabajadores en Planilla (Real)** | `1,295` trabajadores y `25` prestadores de servicio (julio 2018, SUNAT) |
+| **Ventas Anuales Estimadas (Simulado 2026)** | `~18,500 UIT` anuales *(estimación académica coherente con gran empresa)* |
+| **Clasificación (Ley N.° 30056)** | **Gran Empresa** (supera ampliamente `2,300 UIT` y `250` trabajadores) |
+
+### Cobertura Nacional
+Además de la sede principal en Lima, cuenta con 4 agencias regionales principales (**Arequipa, Chiclayo, Piura y Trujillo**) y sucursales en más de 15 departamentos, incluyendo **Puno**, Cusco, Ica, Áncash, Moquegua, Tacna, Loreto, Ucayali, San Martín y Cajamarca.
+
+---
+
+## 2. Direccionamiento Estratégico (Sandoval, 2018)
+
+- **Visión:** Instaurar un novedoso modelo de distribuciones masivas por correspondencia, ser la mejor alternativa y referencia en toda Latinoamérica; ofrecer entregas confiables y certificadas, con el mejor tiempo de tránsito, tecnología de punta y procesos automatizados.
+- **Misión:** Tener excelencia en la distribución, eficiencia y soluciones en los distintos procesos del cliente, certezas y confianza en los servicios con completa trazabilidad; contar con trabajadores comprometidos y motivados apoyados en tecnología moderna, con la mejor relación calidad-precio hacia el usuario y mayor retorno al accionista.
+- **Valores Estratégicos (8 pilares):** Ejemplo a la ciudadanía, Satisfacer al cliente, Diversidades, Compromiso de nuestros colaboradores, Robustez financiera, Innovación, Integridad y Trabajo en equipo.
+
+---
+
+## 3. Estructura Organizativa (Sandoval, 2018)
+
+La empresa presenta una estructura funcional jerárquica encabezada por el **Directorio**:
+
+- **Alta Dirección:** Directorio
+- **Órganos de Control y Asesoría:** Control y Auditoría · Asuntos Legales
+- **Gerencias / Áreas Funcionales:**
+  1. **Operaciones** *(incluye Procesamiento de Datos / Base de Datos, Digitación, Impresión, Mecanizado y Ensobrado)*
+  2. **Distribución** *(despacho, rutas, mensajeros/motorizados y última milla)*
+  3. **Comercial** *(atención a clientes corporativos, mercadeo directo y postventa)*
+  4. **Finanzas** *(contabilidad, facturación electrónica y PLE SUNAT)*
+  5. **Administración** *(logística interna, compras y soporte administrativo)*
+  6. **Recursos Humanos** *(planillas, bienestar laboral y gestión del talento)*
+
+---
+
+## 4. Procesos de Negocio y Sistemas de Información Identificados
+
+### 4.1 Procesos Clave (Cadena de Valor)
+1. **Admisión y Recepción:** Recepción de bases de datos/archivos planos de clientes corporativos (bancos, telecomunicaciones), control, peso y geocodificación.
+2. **Procesamiento de Datos:** Tratamiento de textos planos, generación de órdenes de impresión, etiquetas y envíos digitales.
+3. **Mecanizado e Impresión:** Impresión física, enfundado, ensobrado y etiquetado.
+4. **Despacho y Ruta:** Emisión de guías y asignación de rutas a mensajeros/motorizados.
+5. **Distribución y Entrega:** Reparto domiciliario (última milla), captura de cargos físicos/escaneados y auditorías.
+6. **Atención al Cliente / Call Center:** Rastreo, gestión de reclamos y devoluciones.
+7. **Procesos de Apoyo:** Comercial, Contabilidad/Finanzas y Recursos Humanos.
+
+### 4.2 Sistemas y Herramientas Reales Identificados
+| Sistema / Herramienta | Tipo / Función |
+| :--- | :--- |
+| **Urbano 2.01** | Rastreo y seguimiento de envíos en línea |
+| **Urbano Iridio** | Aplicativo interno para gestión operativa |
+| **Urbano 360** | Portal orientado a clientes |
+| **Sistema Check Points** | Medición de indicadores de efectividad operativa y alertas |
+| **Dannaconnect** | Correos electrónicos masivos y cargos electrónicos |
+| **Control de Impresiones** | Web interna en `PHP 5.6.3 + CodeIgniter 3.0.6 + MySQL 5.6.21` sobre servidor local |
+| **PLE / Facturación Electrónica** | Contabilidad computarizada y comprobantes electrónicos SUNAT |
+| **Excel / Textos planos** | Intercambio operativo de bases con clientes y áreas internas |
+
+---
+
+## 5. Problemáticas Documentadas y Brechas a 2026
+
+- **Pérdidas y errores operativos:** Pérdidas de impresiones entre Procesamiento de Datos y Mecanizado, y falta de registro de consumibles (Sandoval, 2018).
+- **Obsolescencia tecnológica crítica (2026):** El sistema interno sobre `PHP 5.6.3`, `CodeIgniter 3.0.6` y `MySQL 5.6.21` en un servidor local reutilizado de *backup* carece de soporte de seguridad en 2026.
+- **Baja integración:** Dependencia de archivos de texto plano y hojas Excel; ausencia de APIs REST/JSON modernas y de tableros BI / analítica predictiva.
+- **Clima laboral y atención al cliente:** Incremento documentado en sucursal Trujillo de rotación (`10% → 30%`), tardanzas (`3% → 20%`) y reclamos en Call Center (`5% → 20%`) (León y Vargas, 2020; González y Burgos, 2022).
+- **Seguridad y cumplimiento (Ley N.° 29733):** Respaldos locales manuales sin automatización en la nube y controles insuficientes en sucursales.
+
+---
+
+## 6. Siguientes Fases del Trabajo
+1. **Fase 2 (Python):** Adaptar `diagnostico_si.py` (`diagnostico_urbano.py`) con ingreso interactivo `input()` + validación `while` (0–5), matrices $P \times D$ y $S \times P$, gráfico radar e inventario Excel.
+2. **Fase 3 (draw.io):** Elaborar los 4 diagramas editables (Organigrama, Mapa de Procesos, Diagrama de Red/Centro de Datos y Flujograma del Algoritmo).
+3. **Fase 4 (Informe Final):** Redactar el informe completo (Anexo 03 UNA Puno, APA 7.ª ed.) incluyendo un plan de mejora con modernización de sistemas legados e incorporación de agentes y modelos de IA.

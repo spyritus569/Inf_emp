@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primer Entregable de Avance — Urbano Express Perú S.A. (2026)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 18mm 18mm 18mm;
+    }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.52;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 32px;
+      background: #ffffff;
+      font-size: 13.5px;
+    }
+    header.cover {
+      border-bottom: 3px solid #1f4e79;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .uni {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #1f4e79;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 21px;
+      color: #0f172a;
+      margin: 8px 0 4px 0;
+      line-height: 1.25;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #475569;
+      margin: 0 0 12px 0;
+    }
+    h2 {
+      font-size: 15.5px;
+      color: #1f4e79;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 13.8px;
+      color: #0f172a;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 12.5px;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #1f4e79;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+    .note {
+      background: #f1f5f9;
+      border-left: 4px solid #1f4e79;
+      padding: 9px 12px;
+      margin: 12px 0;
+      font-size: 12.5px;
+    }
+    ul, ol {
+      margin: 6px 0 12px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+    footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 11.5px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="uni">Universidad Nacional del Altiplano – Puno · Facultad de Ingeniería Económica · Informática Empresarial</div>
+  <h1>Primer Entregable de Avance: Datos Generales y Estructura de Urbano Express Perú S.A.</h1>
+  <p class="subtitle">Diagnóstico Empresarial y de los Sistemas de Información (2026) — Fase 1</p>
+  <table>
+    <tr><th style="width:28%;">Campo</th><th>Detalle</th></tr>
+    <tr><td><strong>Docente</strong></td><td>Dr. Adalberto Calsín Sánchez (<code>acalsins@unap.edu.pe</code>)</td></tr>
+    <tr><td><strong>Estudiantes (Grupo de 2)</strong></td><td>Diego Adolfo Romani Cotohuanca (Código: <code>214188</code>)<br>Bill Jonatan López Mamani</td></tr>
+    <tr><td><strong>Fecha</strong></td><td>Noviembre de 2026</td></tr>
+    <tr><td><strong>Repositorio GitHub</strong></td><td><a href="https://github.com/spyritus569/Inf_emp">https://github.com/spyritus569/Inf_emp</a></td></tr>
+    <tr><td><strong>Archivo de Datos JSON</strong></td><td><code>datos_urbano_express.json</code> (adjunto y versionado en el repositorio)</td></tr>
+  </table>
+</header>
+
+<div class="note">
+  <strong>Transparencia metodológica:</strong> Los datos de identificación, historia, estructura, servicios y sistemas base corresponden a información real documentada en fuentes públicas (SUNAT; Sandoval, 2018; León y Vargas, 2020; González y Burgos, 2022; Manay, 2017). Las estimaciones operativas proyectadas a 2026 (ventas en UIT, panel de informantes e inventario detallado) son simulaciones controladas con fines académicos.
+</div>
+
+<h2>1. Identificación de la Empresa y Clasificación</h2>
+<table>
+  <tr><th style="width:34%;">Campo</th><th>Información Oficial y Clasificación</th></tr>
+  <tr><td><strong>Razón Social</strong></td><td>URBANO EXPRESS PERÚ S.A.</td></tr>
+  <tr><td><strong>RUC</strong></td><td><code>20506440735</code> (Sociedad Anónima)</td></tr>
+  <tr><td><strong>Inicio de Actividades / Estado</strong></td><td>05/05/2003 — ACTIVO / HABIDO</td></tr>
+  <tr><td><strong>Domicilio Fiscal</strong></td><td>Av. Argentina Nro. 3127, Lima – Lima – Lima</td></tr>
+  <tr><td><strong>Sucursal Local de Referencia</strong></td><td>Jr. Cajamarca Nro. 262, Puno – Puno – Puno (Código anexo 0031)</td></tr>
+  <tr><td><strong>Actividad Económica Principal</strong></td><td>CIIU 5310 — Actividades Postales</td></tr>
+  <tr><td><strong>Actividad Secundaria</strong></td><td>CIIU 4923 — Transporte de Carga por Carretera</td></tr>
+  <tr><td><strong>Portal Web</strong></td><td><code>www.urbanoexpress.com</code></td></tr>
+  <tr><td><strong>Trabajadores en Planilla (Real)</strong></td><td>1,295 trabajadores y 25 prestadores de servicio (julio 2018, SUNAT)</td></tr>
+  <tr><td><strong>Ventas Anuales (Simulado 2026)</strong></td><td>~18,500 UIT anuales (estimación académica coherente con gran empresa)</td></tr>
+  <tr><td><strong>Clasificación (Ley N.° 30056)</strong></td><td><strong>Gran Empresa</strong> (supera el umbral legal de 2,300 UIT y 250 trabajadores)</td></tr>
+</table>
+<p><strong>Cobertura nacional:</strong> Sede principal en Lima, 4 agencias regionales principales (Arequipa, Chiclayo, Piura y Trujillo) y presencia en más de 15 departamentos, incluyendo Puno, Cusco, Ica, Áncash, Moquegua, Tacna, Loreto, Ucayali, San Martín y Cajamarca.</p>
+
+<h2>2. Direccionamiento Estratégico</h2>
+<ul>
+  <li><strong>Visión:</strong> Instaurar un novedoso modelo de distribuciones masivas por correspondencia, ser la mejor alternativa y referencia en toda Latinoamérica; ofrecer entregas confiables y certificadas, con el mejor tiempo de tránsito, tecnología de punta y procesos automatizados.</li>
+  <li><strong>Misión:</strong> Tener excelencia en la distribución, eficiencia y soluciones en los distintos procesos del cliente, certezas y confianza en los servicios con completa trazabilidad; contar con trabajadores comprometidos y motivados apoyados en tecnología moderna, con la mejor relación calidad-precio hacia el usuario y mayor retorno al accionista.</li>
+  <li><strong>Valores Estratégicos (8 pilares):</strong> Ejemplo a la ciudadanía, Satisfacer al cliente, Diversidades, Compromiso de nuestros colaboradores, Robustez financiera, Innovación, Integridad y Trabajo en equipo.</li>
+</ul>
+
+<h2>3. Estructura Organizativa (Sandoval, 2018)</h2>
+<ul>
+  <li><strong>Alta Dirección:</strong> Directorio</li>
+  <li><strong>Órganos de Control y Asesoría:</strong> Control y Auditoría · Asuntos Legales</li>
+  <li><strong>Gerencias / Áreas Funcionales:</strong>
+    <ol>
+      <li><strong>Operaciones</strong> <em>(Procesamiento de Datos / Base de Datos, Digitación, Impresión, Mecanizado y Ensobrado)</em></li>
+      <li><strong>Distribución</strong> <em>(despacho, asignación de rutas, mensajeros/motorizados y entrega en última milla)</em></li>
+      <li><strong>Comercial</strong> <em>(gestión de clientes corporativos, mercadeo directo y postventa)</em></li>
+      <li><strong>Finanzas</strong> <em>(contabilidad, facturación electrónica y PLE SUNAT)</em></li>
+      <li><strong>Administración</strong> <em>(logística interna, compras y soporte administrativo)</em></li>
+      <li><strong>Recursos Humanos</strong> <em>(planillas, bienestar laboral y gestión del talento)</em></li>
+    </ol>
+  </li>
+</ul>
+
+<h2>4. Procesos de Negocio y Sistemas de Información Identificados</h2>
+<h3>4.1 Procesos Clave (Cadena de Valor)</h3>
+<ol>
+  <li><strong>Admisión y Recepción:</strong> Carga de bases de datos / textos planos de clientes corporativos, control, peso y geocodificación.</li>
+  <li><strong>Procesamiento de Datos:</strong> Depuración de textos planos, generación de órdenes de impresión y envíos digitales.</li>
+  <li><strong>Mecanizado e Impresión:</strong> Impresión física, enfundado, ensobrado y etiquetado personalizado.</li>
+  <li><strong>Despacho y Ruta:</strong> Emisión de guías y asignación de rutas a mensajeros y motorizados.</li>
+  <li><strong>Distribución y Entrega:</strong> Reparto domiciliario (última milla), captura de cargos físicos/escaneados y auditorías.</li>
+  <li><strong>Atención al Cliente / Call Center:</strong> Rastreo de envíos, gestión de reclamos y devoluciones.</li>
+  <li><strong>Procesos de Apoyo:</strong> Comercial, Contabilidad y Finanzas, y Recursos Humanos.</li>
+</ol>
+
+<h3>4.2 Sistemas y Herramientas Reales Identificados</h3>
+<table>
+  <tr><th style="width:34%;">Sistema / Herramienta</th><th>Tipo y Función Principal</th></tr>
+  <tr><td><strong>Urbano 2.01</strong></td><td>Rastreo y seguimiento de envíos en línea</td></tr>
+  <tr><td><strong>Urbano Iridio</strong></td><td>Aplicativo interno para gestión operativa</td></tr>
+  <tr><td><strong>Urbano 360</strong></td><td>Portal web orientado a clientes corporativos</td></tr>
+  <tr><td><strong>Sistema Check Points</strong></td><td>Medición de efectividad operativa y alertas</td></tr>
+  <tr><td><strong>Dannaconnect</strong></td><td>Envío de correos masivos y cargos electrónicos</td></tr>
+  <tr><td><strong>Control de Impresiones</strong></td><td>Aplicativo web interno en <code>PHP 5.6.3 + CodeIgniter 3.0.6 + MySQL 5.6.21</code> sobre servidor local</td></tr>
+  <tr><td><strong>PLE / Facturación Electrónica</strong></td><td>Contabilidad computarizada y comprobantes electrónicos SUNAT</td></tr>
+  <tr><td><strong>Microsoft Excel / Textos planos</strong></td><td>Intercambio operativo de bases con clientes y áreas internas</td></tr>
+</table>
+
+<h2>5. Problemáticas Documentadas y Brechas Proyectadas a 2026</h2>
+<ul>
+  <li><strong>Pérdidas y errores operativos:</strong> Pérdidas de impresiones entre Procesamiento de Datos y Mecanizado, y ausencia de control formal de consumibles de impresión (Sandoval, 2018).</li>
+  <li><strong>Obsolescencia tecnológica crítica (2026):</strong> El stack <code>PHP 5.6.3 / CodeIgniter 3.0.6 / MySQL 5.6.21</code> montado en un servidor local reutilizado de <em>backup</em> carece de soporte y parches de seguridad.</li>
+  <li><strong>Baja integración de datos:</strong> Dependencia de archivos planos y hojas Excel; ausencia de APIs REST/JSON modernas y de tableros BI / analítica predictiva.</li>
+  <li><strong>Clima laboral y reclamos:</strong> Incremento documentado en sucursal Trujillo de rotación (10 % → 30 %), tardanzas (3 % → 20 %) y reclamos en Call Center (5 % → 20 %) (León y Vargas, 2020; González y Burgos, 2022).</li>
+  <li><strong>Seguridad y Ley N.° 29733:</strong> Respaldos locales manuales sin automatización en la nube y controles insuficientes en sucursales.</li>
+</ul>
+
+<h2>6. Próximos Pasos del Proyecto</h2>
+<ul>
+  <li><strong>Fase 2 (Python):</strong> Implementar <code>diagnostico_urbano.py</code> con ingreso interactivo <code>input()</code> + validación <code>while</code> (0–5), matrices <em>Procesos × Datos</em> y <em>Sistemas × Procesos</em>, cálculo de madurez (IM preliminar: 36,25 % — Nivel Básico), gráfico radar y libro Excel.</li>
+  <li><strong>Fase 3 (draw.io):</strong> Elaborar los 4 diagramas editables (Organigrama, Mapa de Procesos, Red/Centro de Datos y Flujograma del Algoritmo).</li>
+  <li><strong>Fase 4 (Informe Final):</strong> Redactar el informe completo (Anexo 03 UNA Puno, APA 7.ª ed.) incluyendo un plan de mejora con modernización de sistemas legados e incorporación de agentes y modelos de IA.</li>
+</ul>
+
+<footer>
+  Universidad Nacional del Altiplano – Puno · FIE · Informática Empresarial · Noviembre de 2026
+</footer>
+
+</body>
+</html>

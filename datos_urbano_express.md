@@ -119,3 +119,11 @@ De acuerdo con el organigrama documentado por Sandoval (2018):
 5. **Problemas de clima laboral, rotación, comunicación y reclamos (León y Vargas, 2020; González y Burgos, 2022):**
    - En la sucursal Trujillo (2018–2019), la rotación de personal pasó del **10% al 30%**, las tardanzas del **3% al 20%**, faltas sin justificar de hasta **15%**, y los reclamos de clientes en Call Center subieron del **5% al 20%**.
    - Deficiencias en comunicación asertiva y bienestar laboral entre jefaturas y colaboradores (González y Burgos, 2022).
+
+---
+
+## 8. Consolidación de Fase 1 (Simulación Controlada 2026)
+
+Los datos reales documentados en este archivo han sido validados y complementados con la simulación controlada de campo para 2026 (ventas en UIT, informantes clave, inventario TI detallado, matrices $P \times D$ y $S \times P$, y respuestas al cuestionario de 24 ítems) en:
+- [fase1_simulacion_2026.md](file:///d:/Inf%20emp/fase1_simulacion_2026.md)
+- [datos_urbano_express.json](file:///d:/Inf%20emp/datos_urbano_express.json)

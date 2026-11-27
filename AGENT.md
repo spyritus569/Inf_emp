@@ -4,9 +4,10 @@ Este archivo contiene el contexto completo para que otro agente de IA (en otra P
 
 ---
 
-## 1. Datos del Estudiante y del Curso
-- **Estudiante (modalidad individual):** Diego Adolfo Romani Cotohuanca
-- **Código de matrícula:** `214188`
+## 1. Datos de los Estudiantes y del Curso
+- **Estudiantes (modalidad grupal — 2 integrantes):**
+  - Diego Adolfo Romani Cotohuanca — Código: `214188`
+  - Bill Jonatan López Mamani — Código: *(por confirmar)*
 - **Universidad / Facultad:** Universidad Nacional del Altiplano - Puno (UNA Puno) — Facultad de Ingeniería Económica (FIE)
 - **Componente / Curso:** Informática Empresarial
 - **Docente:** Dr. Adalberto Calsín Sánchez (`acalsins@unap.edu.pe`)

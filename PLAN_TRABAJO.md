@@ -1,6 +1,8 @@
 # Plan de Trabajo — Diagnóstico Empresarial y de los Sistemas de Información de Urbano Express Perú S.A. (2026)
 
-- **Estudiante:** Diego Adolfo Romani Cotohuanca (Código: `214188`) — Modalidad individual
+- **Estudiantes (Modalidad grupal — 2 integrantes):**
+  - Diego Adolfo Romani Cotohuanca (Código: `214188`)
+  - Bill Jonatan López Mamani (Código: *por confirmar*)
 - **Curso / Componente:** Informática Empresarial — UNA Puno, FIE
 - **Docente:** Dr. Adalberto Calsín Sánchez
 - **Guía de referencia:** `Guia_Diagnostico_Empresarial_SI.pdf`

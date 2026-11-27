@@ -1,9 +1,17 @@
 {
-  "estudiante": {
-    "nombre": "Diego Adolfo Romani Cotohuanca",
-    "codigo": "214188",
-    "modalidad": "Individual"
-  },
+  "estudiantes": [
+    {
+      "nombre": "Diego Adolfo Romani Cotohuanca",
+      "codigo": "214188"
+    },
+    {
+      "nombre": "Bill Jonatan López Mamani",
+      "codigo": "por_confirmar"
+    }
+  ],
+  "modalidad": "Grupal (2 integrantes)",
+  "curso": "Informática Empresarial - UNA Puno, FIE",
+  "docente": "Dr. Adalberto Calsín Sánchez",
   "empresa": {
     "razon_social": "URBANO EXPRESS PERU S.A.",
     "ruc": "20506440735",
@@ -16,6 +24,7 @@
     "trabajadores_sunat_2018_07": 1295,
     "prestadores_servicio_2018_07": 25,
     "clasificacion": "Gran Empresa",
+    "ventas_anuales_uit_2026_simulado": 18500,
     "sucursal_puno": "JR. CAJAMARCA NRO. 262, PUNO - PUNO - PUNO"
   },
   "sistemas_reales_identificados": [
@@ -30,11 +39,11 @@
   ],
   "procesos_identificados": [
     "Admisión y Recepción",
-    "Procesamiento de Datos e Impresión",
-    "Mecanizado y Ensobrado",
+    "Procesamiento de Datos",
+    "Mecanizado e Impresión",
     "Despacho y Ruta",
     "Distribución y Entrega",
-    "Atención al Cliente / Call Center",
+    "Atención al Cliente",
     "Comercial",
     "Contabilidad y Finanzas",
     "Recursos Humanos"
@@ -47,5 +56,154 @@
     "Incremento de rotación (10% a 30%), tardanzas (3% a 20%) y reclamos (5% a 20%) en sucursal Trujillo (2018-2019)",
     "Deficiencias en comunicación asertiva y bienestar laboral (Trujillo, 2022)"
   ],
-  "nota_simulacion": "Los datos operativos de campo 2026 (ventas en UIT, inventario detallado de hardware/red actual, respuestas al cuestionario de 24 ítems, pesos e importancia de dimensiones) serán simulados de forma coherente con la evidencia documental para fines académicos."
+  "informantes_simulados_2026": [
+    {
+      "codigo": "INF-01",
+      "cargo": "Jefe de Operaciones / Sucursal",
+      "tipo": "Directivo",
+      "area": "Operaciones y Gestión"
+    },
+    {
+      "codigo": "INF-02",
+      "cargo": "Coordinador de Procesamiento de Datos y Soporte TI",
+      "tipo": "Usuario clave / TI",
+      "area": "Procesamiento de Datos y TI"
+    },
+    {
+      "codigo": "INF-03",
+      "cargo": "Supervisor de Despacho y Distribución",
+      "tipo": "Usuario clave",
+      "area": "Distribución y Última Milla"
+    },
+    {
+      "codigo": "INF-04",
+      "cargo": "Especialista de Atención al Cliente y Comercial",
+      "tipo": "Usuario clave",
+      "area": "Call Center y Comercial"
+    },
+    {
+      "codigo": "INF-05",
+      "cargo": "Analista de Contabilidad y Gestión Humana",
+      "tipo": "Usuario clave",
+      "area": "Contabilidad y Recursos Humanos"
+    }
+  ],
+  "inventario_ti_2026": {
+    "servidores": [
+      {
+        "id": "SRV-APP-01",
+        "ubicacion": "Sede Lima - Procesamiento de Datos",
+        "naturaleza": "Base real (Sandoval, 2018) + detalle simulado",
+        "especificaciones": "Servidor local reutilizado de backup, Xeon E3, 16 GB RAM, 2x2 TB HDD RAID 1, Linux/Apache",
+        "software": "Sistema de Control de Impresiones (PHP 5.6.3, CodeIgniter 3.0.6, MySQL 5.6.21)",
+        "estado_2026": "Crítico - Stack obsoleto sin soporte de seguridad"
+      },
+      {
+        "id": "SRV-CORE-01",
+        "ubicacion": "Sede Principal Lima",
+        "naturaleza": "Base real + detalle simulado",
+        "especificaciones": "Servidor Rack Xeon Silver, 64 GB RAM, 4 TB SSD/SAS RAID 10",
+        "software": "Urbano Iridio, Urbano 2.01, Urbano 360, Check Points",
+        "estado_2026": "Limitado - Sin APIs REST/JSON modernas ni módulo BI"
+      },
+      {
+        "id": "SRV-ADM-01",
+        "ubicacion": "Sede Principal Lima",
+        "naturaleza": "Simulado",
+        "especificaciones": "Servidor de archivos y gestión, 32 GB RAM, 4 TB HDD",
+        "software": "PLE SUNAT, Facturación Electrónica, Excel/Textos planos, respaldos locales",
+        "estado_2026": "Riesgo - Sin respaldos automáticos en la nube"
+      }
+    ],
+    "estaciones_y_perifericos": {
+      "pcs_y_laptops_total_simulado": 420,
+      "pcs_sede_lima_simulado": 180,
+      "pcs_sucursal_puno_simulado": 6,
+      "perifericos": [
+        "Impresoras láser industriales de alto volumen",
+        "Impresoras térmicas de etiquetas y códigos de barras",
+        "Escáneres de alta velocidad para cargos",
+        "Smartphones / terminales móviles para motorizados"
+      ]
+    },
+    "redes_y_seguridad": {
+      "enlace_lima": "Fibra óptica dedicada 1 Gbps simétrica con Firewall NGFW y VPN Site-to-Site",
+      "enlaces_sucursales": "Banda ancha empresarial 100-300 Mbps con túnel VPN hacia Lima (sin failover en sucursales menores)",
+      "brechas_seguridad_2026": [
+        "Sin copias de seguridad automatizadas en la nube",
+        "Stack legado PHP 5.6 / MySQL 5.6 sin parches",
+        "Intercambio de datos sensibles en textos planos/Excel (riesgo Ley N.° 29733)"
+      ]
+    }
+  },
+  "arquitectura_informacion": {
+    "clases_datos": [
+      "Clientes Corp.",
+      "Bases de Envíos",
+      "Órdenes Impresión",
+      "Guías y Rutas",
+      "Cargos Entrega",
+      "Reclamos",
+      "Facturas",
+      "Consumibles Impr.",
+      "Personal / Planillas"
+    ],
+    "matriz_procesos_datos": {
+      "Admisión y Recepción": {"Clientes Corp.": "U", "Bases de Envíos": "C", "Facturas": "U"},
+      "Procesamiento de Datos": {"Clientes Corp.": "U", "Bases de Envíos": "C", "Órdenes Impresión": "C"},
+      "Mecanizado e Impresión": {"Bases de Envíos": "U", "Órdenes Impresión": "U", "Consumibles Impr.": "U"},
+      "Despacho y Ruta": {"Bases de Envíos": "U", "Guías y Rutas": "C", "Personal / Planillas": "U"},
+      "Distribución y Entrega": {"Bases de Envíos": "U", "Guías y Rutas": "U", "Cargos Entrega": "C", "Reclamos": "U"},
+      "Atención al Cliente": {"Clientes Corp.": "U", "Bases de Envíos": "U", "Guías y Rutas": "U", "Cargos Entrega": "U", "Reclamos": "C"},
+      "Comercial": {"Clientes Corp.": "C", "Reclamos": "U", "Facturas": "U"},
+      "Contabilidad y Finanzas": {"Clientes Corp.": "U", "Órdenes Impresión": "U", "Cargos Entrega": "U", "Facturas": "C", "Consumibles Impr.": "U", "Personal / Planillas": "U"},
+      "Recursos Humanos": {"Personal / Planillas": "C"}
+    },
+    "sistemas_formales": [
+      "Urbano 2.01 (Rastreo)",
+      "Urbano Iridio",
+      "Urbano 360 (Portal)",
+      "Sistema Check Points",
+      "Dannaconnect",
+      "Control de Impresiones (PHP 5.6)",
+      "PLE / Facturación Electrónica"
+    ],
+    "matriz_sistemas_procesos": {
+      "Urbano 2.01 (Rastreo)": ["Distribución y Entrega", "Atención al Cliente"],
+      "Urbano Iridio": ["Admisión y Recepción", "Despacho y Ruta", "Distribución y Entrega"],
+      "Urbano 360 (Portal)": ["Admisión y Recepción", "Atención al Cliente", "Comercial"],
+      "Sistema Check Points": ["Despacho y Ruta", "Distribución y Entrega"],
+      "Dannaconnect": ["Procesamiento de Datos", "Atención al Cliente"],
+      "Control de Impresiones (PHP 5.6)": ["Procesamiento de Datos"],
+      "PLE / Facturación Electrónica": ["Contabilidad y Finanzas"]
+    }
+  },
+  "cuestionario_24_items_2026": {
+    "escala": "COBIT 0-5 (0=Inexistente, 1=Inicial, 2=Repetible, 3=Definido, 4=Gestionado, 5=Optimizado)",
+    "respuestas": {
+      "Estrategia": [3, 1, 2, 2],
+      "Procesos": [3, 2, 1, 2],
+      "Personas": [3, 1, 3, 2],
+      "Tecnología": [2, 1, 3, 1],
+      "Datos": [1, 2, 2, 1],
+      "Seguridad": [1, 2, 1, 1]
+    },
+    "pesos": {
+      "Estrategia": 0.20,
+      "Procesos": 0.20,
+      "Personas": 0.15,
+      "Tecnología": 0.15,
+      "Datos": 0.15,
+      "Seguridad": 0.15
+    },
+    "importancia": {
+      "Estrategia": 4,
+      "Procesos": 5,
+      "Personas": 3,
+      "Tecnología": 5,
+      "Datos": 4,
+      "Seguridad": 5
+    }
+  },
+  "nota_simulacion": "Los datos operativos de campo 2026 (ventas en UIT, informantes simulados, inventario detallado de hardware/red actual, respuestas al cuestionario de 24 ítems, pesos e importancia de dimensiones) han sido simulados de forma controlada y coherente con la evidencia documental para fines académicos."
 }
