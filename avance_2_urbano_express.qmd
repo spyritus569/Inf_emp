@@ -1,0 +1,153 @@
+---
+title: "Segundo Entregable de Avance: Arquitectura de Información, Evaluación de Madurez e Implementación en Python"
+subtitle: "Diagnóstico Empresarial y de los Sistemas de Información de Urbano Express Perú S.A. (2026) — Fase 2"
+author:
+  - "Diego Adolfo Romani Cotohuanca (Código: 214188)"
+  - "Bill Jonatan López Mamani"
+date: "2026-11-30"
+lang: es
+format:
+  html:
+    toc: true
+    toc-title: "Contenido"
+    theme: cosmo
+    embed-resources: true
+  pdf:
+    toc: true
+    number-sections: true
+    geometry: margin=2.0cm
+---
+
+## Datos Académicos y Trazabilidad del Proyecto
+
+| Campo | Detalle Institucional |
+| :--- | :--- |
+| **Universidad / Facultad** | Universidad Nacional del Altiplano – Puno (UNA Puno) · Facultad de Ingeniería Económica (FIE) |
+| **Componente Curricular** | Informática Empresarial |
+| **Docente** | Dr. Adalberto Calsín Sánchez (`acalsins@unap.edu.pe`) |
+| **Estudiantes (Grupo de 2)** | Diego Adolfo Romani Cotohuanca (`214188`) · Bill Jonatan López Mamani |
+| **Empresa Diagnosticada** | URBANO EXPRESS PERÚ S.A. (`RUC 20506440735`) — Gran Empresa (Sede Lima / Sucursal Puno) |
+| **Repositorio GitHub** | <https://github.com/spyritus569/Inf_emp> |
+| **Artefactos de Fase 2** | `diagnostico_urbano.py` · `diagnostico_urbano.xlsx` (3 hojas) · `radar_madurez_urbano.png` |
+
+> **Nota metodológica y transparencia académica:** Este segundo avance desarrolla los **pasos 4, 6, 7, 8, 9 y 10 del algoritmo `DiagnosticoSI`** (Secciones 7 a 11 de la Guía Docente), cubriendo los **Criterios 4 y 5 de la rúbrica**. Los procesos, sistemas y problemáticas estructurales provienen de evidencia documental real sobre Urbano Express Perú S.A. (Sandoval, 2018; León y Vargas, 2020; González y Burgos, 2022; Manay, 2017), mientras que los puntajes COBIT (0–5) a noviembre de 2026 corresponden a una simulación controlada con fines académicos.
+
+---
+
+## 1. Arquitectura de Información: Matriz Procesos × Clases de Datos (Paso 4)
+
+Siguiendo la metodología *Business Systems Planning* (BSP) de IBM (Zachman, 1982), se cruzaron los **9 procesos de negocio** de la cadena de valor de Urbano Express Perú S.A. con las **9 clases de datos** principales (`C` = crea formalmente el dato; `U` = utiliza el dato).
+
+**Tabla 1.** *Matriz Procesos × Clases de Datos de Urbano Express Perú S.A. (2026)*
+
+| Proceso \ Clase de Datos | Clientes Corp. | Bases de Envíos | Órdenes Impresión | Guías y Rutas | Cargos Entrega | Reclamos | Facturas | Consumibles Impr. | Personal / Planillas |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1. Admisión y Recepción** | U | **C** *(dup.)* | . | . | . | . | U | . | . |
+| **2. Procesamiento de Datos** | U | **C** *(dup.)* | **C** | . | . | . | . | . | . |
+| **3. Mecanizado e Impresión** | . | U | U | . | . | . | . | U | . |
+| **4. Despacho y Ruta** | . | U | . | **C** | . | . | . | . | U |
+| **5. Distribución y Entrega** | . | U | . | U | **C** | U | . | . | . |
+| **6. Atención al Cliente** | U | U | . | U | U | **C** | . | . | . |
+| **7. Comercial** | **C** | . | . | . | . | U | U | . | . |
+| **8. Contabilidad y Finanzas** | U | . | U | . | U | . | **C** | U | U |
+| **9. Recursos Humanos** | . | . | . | . | . | . | . | . | **C** |
+
+*Nota.* Elaboración propia procesada con `diagnostico_urbano.py` a partir de Sandoval (2018) y simulación de campo 2026.
+
+### Validación algorítmica e interpretación (Sección 7.1 de la Guía)
+Al ejecutar las reglas de integridad de BSP sobre la Tabla 1, el programa reportó dos alertas estructurales y confirmó el cumplimiento de la regla de utilización:
+
+1. **Alerta de redundancia — `'Bases de Envíos'` (2 procesos creadores):** Tanto *Admisión y Recepción* como *Procesamiento de Datos* crean y reformatean archivos planos y hojas Excel de envíos masivos (tarjetas bancarias, estados de cuenta, recibos). Esta duplicidad explica las discrepancias de conteo, reprocesos manuales y pérdidas de impresiones entre áreas documentadas por Sandoval (2018).
+2. **Alerta de dato huérfano — `'Consumibles Impr.'` (0 procesos creadores):** *Mecanizado e Impresión* y *Contabilidad y Finanzas* requieren información sobre papel, tinta y tóner consumidos por orden de trabajo (`U`), pero ningún proceso registra formalmente su creación (`C`), impidiendo costear con exactitud el insumo por lote impreso.
+3. **Regla de utilización verificada (`[OK]`):** Las 9 clases de datos cuentan con al menos un proceso usuario (`U`), descartándose la generación de datos ociosos. La concentración de `C` y `U` delimita cuatro subsistemas naturales: *Comercial-Admisión*, *Procesamiento-Mecanizado*, *Distribución-Trazabilidad* y *Administrativo-Financiero*.
+
+---
+
+## 2. Soporte Informático: Matriz Sistemas × Procesos (Paso 6)
+
+Se evaluó el soporte efectivo (`1` = soporta formalmente; `0` = sin soporte) que brindan los **7 aplicativos formales** identificados en producción (excluyendo hojas Excel y textos planos ad-hoc por no constituir sistemas transaccionales integrados).
+
+**Tabla 2.** *Matriz Sistemas × Procesos de Urbano Express Perú S.A. (2026)*
+
+| Sistema Formal \ Proceso | Admisión | Proc. Datos | Mecanizado | Despacho | Distribución | At. Cliente | Comercial | Contabilidad | RR.HH. |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Urbano 2.01 (Rastreo)** | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| **Urbano Iridio** | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| **Urbano 360 (Portal)** | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
+| **Sistema Check Points** | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| **Dannaconnect** | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| **Control de Impresiones (PHP 5.6)** | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **PLE / Facturación Electrónica** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| **Total sistemas por proceso** | **2** | **2** | **0 (Brecha)** | **2** | **3** | **3** | **1** | **1** | **0 (Brecha)** |
+
+*Nota.* Elaboración propia procesada con `diagnostico_urbano.py`.
+
+### Interpretación de cobertura y obsolescencia tecnológica
+- **Procesos sin soporte informático formal (`sin_soporte`):**
+  1. **Mecanizado e Impresión (`0` sistemas):** Carece de un módulo de piso de planta que confirme tirajes reales, mermas y consumo de papel/tóner; la recepción desde Procesamiento de Datos se controla manualmente, ocasionando extravíos operativos.
+  2. **Recursos Humanos (`0` sistemas integrados):** Pese a gestionar más de 1,295 trabajadores a nivel nacional, no dispone de un sistema corporativo integrado de asistencia, clima y retención, lo que agrava el incremento de rotación (`10 % → 30 %`) y tardanzas (`3 % → 20 %`) reportado en agencias regionales (León y Vargas, 2020; González y Burgos, 2022).
+- **Vulnerabilidad crítica en soporte existente:** Aunque *Procesamiento de Datos* registra 2 sistemas, uno de ellos (*Control de Impresiones*) opera sobre **`PHP 5.6.3`, `CodeIgniter 3.0.6` y `MySQL 5.6.21`** en un servidor local reutilizado de *backup* (`SRV-APP-01`), versiones sin soporte oficial ni parches de seguridad en 2026.
+
+---
+
+## 3. Evaluación del Nivel de Madurez del SI (Pasos 7, 8 y 9)
+
+Se procesaron las respuestas consolidadas del cuestionario de **24 ítems en 6 dimensiones** (escala de capacidad COBIT de `0` = Inexistente a `5` = Optimizado), con pesos estratégicos $\sum w_k = 1.00$.
+
+**Tabla 3.** *Resultados del cuestionario por dimensión, Índice de Madurez y priorización de brechas*
+
+| Orden | Dimensión | Ítems (Cód. = Puntaje) | Puntaje ($s_k$) | Peso ($w_k$) | Importancia (1–5) | Brecha ($g_k = 5 - s_k$) | Prioridad ($g_k \times \text{Imp.}$) |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **1.°** | **Seguridad** | `S1=1, S2=2, S3=1, S4=1` | `1.25` | `0.15` | `5` | `3.75` | **`18.75`** |
+| **2.°** | **Tecnología** | `T1=2, T2=1, T3=3, T4=1` | `1.75` | `0.15` | `5` | `3.25` | **`16.25`** |
+| **3.°** | **Procesos** | `P1=3, P2=2, P3=1, P4=2` | `2.00` | `0.20` | `5` | `3.00` | **`15.00`** |
+| **4.°** | **Datos** | `D1=1, D2=2, D3=2, D4=1` | `1.50` | `0.15` | `4` | `3.50` | **`14.00`** |
+| **5.°** | **Estrategia** | `E1=3, E2=1, E3=2, E4=2` | `2.00` | `0.20` | `4` | `3.00` | **`12.00`** |
+| **6.°** | **Personas** | `H1=3, H2=1, H3=3, H4=2` | `2.25` | `0.15` | `3` | `2.75` | **`8.25`** |
+
+*Nota.* Cálculo verificado: $IM = \frac{0.20(2.00) + 0.20(2.00) + 0.15(2.25) + 0.15(1.75) + 0.15(1.50) + 0.15(1.25)}{5} \times 100 = \frac{1.8125}{5} \times 100 = \mathbf{36.25\%}$ (`36.2 %`).
+
+![Gráfico de radar del nivel de madurez del SI de Urbano Express Perú S.A. (2026)](radar_madurez_urbano.png)
+
+### Interpretación del Índice de Madurez
+El sistema de información de Urbano Express Perú S.A. alcanzó un **Índice de Madurez $IM = 36.25\%$ (`36.2 %`)**, ubicándose en el **Nivel Básico** ($25\% \le IM < 50\%$). El polígono del gráfico de radar permanece por debajo del umbral intermedio (`2.50`) en las seis dimensiones: los mayores rezagos se concentran en **Seguridad (`1.25`)**, **Datos (`1.50`)** y **Tecnología (`1.75`)**, mientras que **Personas (`2.25`)**, **Estrategia (`2.00`)** y **Procesos (`2.00`)** reflejan capacidades operativas repetibles pero aún fragmentadas.
+
+---
+
+## 4. Síntesis de Brechas Priorizadas y Acciones Preliminares (Paso 10)
+
+**Tabla 4.** *Matriz de brechas priorizadas y hoja de ruta preliminar (insumo para Fase 4)*
+
+| Prioridad | Dimensión | Hallazgo Crítico Diagnosticado | Acción Estratégica Sugerida (Horizonte) |
+| :---: | :--- | :--- | :--- |
+| **1 (`18.75`)** | **Seguridad** | Respaldos locales manuales, stack legado sin parches y vulnerabilidad ante Ley N.° 29733 en intercambio de textos planos. | **Corto plazo (0–6 m):** Copias automáticas cifradas en nube, control de accesos RBAC y protocolo de protección de datos personales en sede y sucursales. |
+| **2 (`16.25`)** | **Tecnología** | Obsolescencia crítica de `PHP 5.6 / CodeIgniter 3 / MySQL 5.6` sobre servidor reutilizado `SRV-APP-01` y ausencia de APIs REST. | **Mediano plazo (6–18 m):** Migración a stack LTS contenedorizado con pasarela de **APIs REST/JSON** hacia clientes corporativos. |
+| **3 (`15.00`)** | **Procesos** | *Mecanizado* y *RR.HH.* sin soporte formal; reprocesos manuales y 20 % de reclamos en Call Center. | **Corto/Mediano plazo:** Módulo de control en Mecanizado + **agente conversacional de IA** en *Urbano 360* / WhatsApp para autogestión de rastreo y reclamos. |
+| **4 (`14.00`)** | **Datos** | Redundancia en *Bases de Envíos*, dato huérfano en *Consumibles* y carencia de tableros BI / analítica. | **Mediano plazo (6–18 m):** Maestro único de envíos, **validación automática OCR + LLM** de direcciones/cargos y tableros gerenciales BI. |
+| **5 (`12.00`)** | **Estrategia** | Desarrollos TI reactivos sin Plan Estratégico de TI (PETI) ni KPIs unificados en tiempo real. | **Corto/Largo plazo:** Formular PETI 2027–2029 e integrar *Check Points* con **modelos predictivos de IA** para optimización de rutas de última milla (>18 m). |
+| **6 (`8.25`)** | **Personas** | Alta rotación operativa (`10 % → 30 %`) y capacitación digital discontinua en agencias regionales. | **Continuo:** Programa de inducción digital, gestión asistida de talento en RR.HH. y cultura de decisión basada en datos. |
+
+---
+
+## 5. Implementación en Python (`diagnostico_urbano.py`) y Verificación
+
+En estricto cumplimiento del **Criterio 5 de la rúbrica (Sección 12)**, el programa `diagnostico_urbano.py` solicita por defecto cada uno de los 24 ítems mediante `input()` dentro de un bucle `while` que exige valores enteros entre `0` y `5`:
+
+```python
+def solicitar_puntaje_validado(codigo: str, enunciado: str) -> int:
+    """Solicita un puntaje por teclado con input() y valida con while que esté entre 0 y 5."""
+    while True:
+        entrada = input(f"  [{codigo}] {enunciado} (0-5): ").strip()
+        try:
+            valor = int(entrada)
+            if 0 <= valor <= 5:
+                return valor
+            print("    [!] Valor fuera de rango: ingrese un entero entre 0 y 5.")
+        except ValueError:
+            print("    [!] Entrada inválida: debe ingresar un número entero entre 0 y 5.")
+```
+
+### Evidencia de validación interactiva y archivos generados
+Durante la prueba de validación se inyectaron entradas fuera de rango (`-1`, `6`) y alfanuméricas (`"abc"`) antes de ingresar los 24 puntajes válidos, comprobándose la robustez del control de errores y la exportación automática de:
+1. **`radar_madurez_urbano.png`:** Gráfico polar en alta resolución (`240 dpi`) con paleta institucional UNA Puno – FIE.
+2. **`diagnostico_urbano.xlsx`:** Libro de Excel con las **3 hojas oficiales** (`Procesos_x_Datos`, `Sistemas_x_Procesos` y `Madurez`), incluyendo resaltado cromático automático de redundancias, datos huérfanos y brechas de soporte.

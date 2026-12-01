@@ -22,8 +22,11 @@ Este archivo contiene el contexto completo para que otro agente de IA (en otra P
   - `Leon Leon, Silvia Janet-Vargas Palomino, Lucy Ivonne.pdf` (UPN, 2020): Datos operativos, *Urbano Iridio*, *Urbano 360*, *Check Points*, rotación (10%→30%), tardanzas (3%→20%) y reclamos en Call Center (5%→20%).
   - `REP_ANDREINA.GONZALEZ_SERGIO.BURGOS_COMUNICACION.ASERTIVA.pdf` (UPAO, 2022): Comunicación asertiva y bienestar laboral en sucursal Trujillo.
   - `Manay_GJL-SD.pdf` (UCV, 2017): Estandarización de procesos (PDF escaneado; solo índice legible en texto: admisión, control y peso, despacho, salida a ruta).
-- `datos_urbano_express.md` y `datos_urbano_express.json`: Síntesis estructurada con toda la información real extraída y verificada de los PDFs anteriores.
+- `datos_urbano_express.md` y `datos_urbano_express.json`: Síntesis estructurada con toda la información real extraída y verificada de los PDFs anteriores + parámetros simulados 2026.
 - `PLAN_TRABAJO.md`: Plan de trabajo aprobado por el usuario con la estrategia de datos reales vs. simulados.
+- `fase1_simulacion_2026.md` y `avance_1_urbano_express.{qmd,html,pdf}`: Entregables completados de la **Fase 1**.
+- `tools/Logo_UNAP.png` y `tools/logo_FIE.png`: Escudos institucionales oficiales para encabezados de documentos.
+- `diagnostico_urbano.py`, `diagnostico_urbano.xlsx`, `radar_madurez_urbano.png` y `avance_2_urbano_express.{qmd,html,pdf}`: Entregables completados de la **Fase 2** con la nueva línea visual institucional UNA Puno – FIE (Guinda `#8B1515`, Carbón Pizarra `#1E293B` y Azul Lago `#0369A1`).
 
 ---
 
@@ -37,18 +40,18 @@ Este archivo contiene el contexto completo para que otro agente de IA (en otra P
 
 ---
 
-## 4. Tareas Pendientes por Ejecutar (ver `PLAN_TRABAJO.md`)
-1. **Fase 1 y 2 — Python (`diagnostico_urbano.py`):**
-   - Adaptar `diagnostico_si.py` de la guía a **Urbano Express Perú S.A.**
-   - **Requisito obligatorio de rúbrica (Sección 12, ítem 5):** Las respuestas de los 24 ítems deben ingresarse por teclado con `input()` y validarse con un bucle `while` para que cada valor esté entre `0` y `5` (conviene incluir además un modo o archivo de prueba para ejecución automatizada).
-   - Construir y validar las matrices **Procesos × Datos** (detectando redundancias y datos huérfanos) y **Sistemas × Procesos** (detectando brechas de soporte).
-   - Generar gráfico de radar (`radar_madurez_urbano.png`) y libro Excel (`diagnostico_urbano.xlsx`) con 3 hojas.
-2. **Fase 3 — Diagramas en `draw.io` (`.drawio` + `.png`):**
+## 4. Estado de Avance y Tareas Pendientes (ver `PLAN_TRABAJO.md`)
+1. **[COMPLETADO] Fase 1 — Consolidación y Simulación Controlada:** `fase1_simulacion_2026.md`, `datos_urbano_express.json` y `avance_1_urbano_express.{qmd,html,pdf}`.
+2. **[COMPLETADO] Fase 2 — Python y Arquitectura (`diagnostico_urbano.py`):**
+   - Ejecutable con `uv run diagnostico_urbano.py` (modo interactivo por defecto con `input()` + bucle `while` `0–5`) o `uv run diagnostico_urbano.py --auto`.
+   - Resultados validados: **IM = 36.25 % (`36.2 %`) — Nivel Básico**; prioridades: Seguridad (`18.75`), Tecnología (`16.25`), Procesos (`15.00`), Datos (`14.00`), Estrategia (`12.00`), Personas (`8.25`).
+   - Entregables listos: `diagnostico_urbano.xlsx` (3 hojas estilizadas), `radar_madurez_urbano.png` y `avance_2_urbano_express.{qmd,html,pdf}` con diseño institucional UNAP–FIE.
+3. **[PENDIENTE] Fase 3 — Diagramas en `draw.io` (`.drawio` + `.png`):**
    - Organigrama de Urbano Express Perú S.A.
    - Mapa de procesos (cadena de valor).
    - Diagrama de red / centro de datos.
    - Diagrama de flujo del algoritmo de diagnóstico (10 pasos en 4 fases).
-3. **Fase 4 — Informe de Investigación Formativa:**
-   - Seguir exactamente las 7 partes del **Anexo 03 UNA Puno** (Sección 3.2 de la guía), extensión sugerida 15–25 páginas sin anexos, formato APA 7.ª edición (mínimo 10 referencias) y Anexos A–F.
-4. **Fase 5 — Sustentación:**
-   - Guion / resumen ejecutivo para exposición individual.
+4. **[PENDIENTE] Fase 4 — Informe de Investigación Formativa:**
+   - Seguir exactamente las 7 partes del **Anexo 03 UNA Puno** (Sección 3.2 de la guía), extensión sugerida 15–25 páginas sin anexos, formato APA 7.ª edición (mínimo 10 referencias), Anexos A–F y manteniendo la identidad visual institucional UNAP–FIE.
+5. **[PENDIENTE] Fase 5 — Sustentación:**
+   - Guion / resumen ejecutivo para exposición grupal/individual.
